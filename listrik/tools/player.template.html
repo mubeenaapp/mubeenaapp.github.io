@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bagaimana Listrik Bekerja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" } }</script>
+<style>
+/* VOICE: a quiet film player: the picture is everything, the controls stay out of its way
+   IDEA: a projector's control strip under the screen
+   PICTURE: the 1920x1080 film itself, scaled to fit the window
+   COLOUR and TYPE: ink bar, paper text, coral progress, teal focus; Oswald, the film's own lettering
+   LAYOUT: picture centred on black above one 56px bar; a drop overlay for the voiceover file */
+:root{color-scheme:dark;--ink:#1b2733;--paper:#fff6e4;--mute:#a7b0b8;--coral:#e9684a;--teal:#62d6d0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#000;color:var(--paper);font:15px/1.4 Oswald,"Arial Narrow",sans-serif;overflow:hidden}
+#stage{position:fixed;left:0;right:0;top:0;bottom:56px;display:grid;place-items:center}
+#c{display:block;width:min(100vw,calc((100vh - 56px) * 16 / 9));height:auto;aspect-ratio:16/9;background:#f8dcc0}
+.bar{position:fixed;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;gap:10px;padding:0 12px;background:var(--ink)}
+.bar button,.bar label{flex:none;height:44px;min-width:44px;padding:0 12px;border-radius:22px;border:1px solid #2f4152;background:#22313f;color:var(--paper);font:500 15px Oswald,sans-serif;letter-spacing:.02em;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.bar button[aria-pressed=false]{color:var(--mute);text-decoration:line-through}
+.bar button:focus-visible,.bar label:focus-within,#scrub:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+#play{width:44px;padding:0;background:var(--coral);border-color:var(--coral);color:#fff}
+#time{flex:none;font-variant-numeric:tabular-nums;color:var(--mute);min-width:9.5em;text-align:center}
+#scrub{flex:1;accent-color:var(--coral);height:44px;cursor:pointer}
+#file{position:absolute;width:1px;height:1px;opacity:0}
+#big{position:fixed;left:50%;top:calc(50% - 28px);transform:translate(-50%,-50%);width:96px;height:96px;border-radius:50%;border:0;background:rgba(233,104,74,.92);color:#fff;font-size:40px;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+#big[hidden]{display:none}
+#note{position:fixed;left:50%;top:14px;transform:translateX(-50%);padding:8px 16px;border-radius:20px;background:rgba(27,39,51,.88);color:var(--paper);font-size:15px;pointer-events:none;transition:opacity .4s;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+#drop{position:fixed;inset:0;display:grid;place-items:center;background:rgba(27,39,51,.82);border:4px dashed var(--teal);font-size:28px;pointer-events:none;opacity:0;transition:opacity .2s}
+body.dragging #drop{opacity:1}
+@media(max-width:600px){#time{min-width:0;font-size:13px}.bar{gap:6px;padding:0 6px}.bar .wide{display:none}}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c" width="1920" height="1080"></canvas></div>
+<button id="big" type="button" aria-label="Putar" hidden>▶</button>
+<div id="note" role="status">Memuat adegan…</div>
+<div id="drop">Lepaskan file narasi di sini</div>
+<div class="bar">
+  <button id="play" type="button" aria-label="Putar">▶</button>
+  <span id="time">0:00,0 / 0:00</span>
+  <input id="scrub" type="range" min="0" max="1" step="0.01" value="0" aria-label="Posisi">
+  <button id="snd" type="button" aria-pressed="true" title="Suara">Suara</button>
+  <button id="loop" type="button" aria-pressed="true" title="Ulang" class="wide">Ulang</button>
+  <label title="Muat narasi (atau seret file audio ke sini)">Muat narasi<input id="file" type="file" accept="audio/*"></label>
+</div>
+
+<!-- STAGE kit, SOUND kit and the style: classic scripts, run once three.js is loaded -->
+<script type="text/x-kit">
+/*@STAGE@*/
+</script>
+<script type="text/x-kit">
+/*@SOUND@*/
+</script>
+<script type="text/x-kit">
+/*@STYLE@*/
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+window.THREE = THREE;
+for (const s of document.querySelectorAll('script[type="text/x-kit"]')) { const el = document.createElement('script'); el.textContent = s.textContent; document.body.appendChild(el); }
+{
+  const $ = (s) => document.querySelector(s);
+  const style = window.STYLES[window.STYLES.length - 1];
+  const DURATION = style.duration;
+  const q = new URLSearchParams(location.search);
+  const canvas = $('#c'), note = $('#note'), scrub = $('#scrub'), playB = $('#play'), big = $('#big');
+  const say = (s, ms = 2600) => { note.textContent = s; note.style.opacity = 1; clearTimeout(say.k); if (ms) say.k = setTimeout(() => (note.style.opacity = 0), ms); };
+  const tc = (t) => { const m = Math.floor(t / 60), s = t - m * 60; return `${m}:${s.toFixed(1).padStart(4, '0').replace('.', ',')}`; };
+
+  const S = await K.run(canvas, style, { samples: +(q.get('samples') || 3) });
+  window.seek = (t) => S.seek(t); window.DURATION = DURATION;
+  scrub.max = DURATION;
+
+  // ---- clock: the voiceover when one is loaded, otherwise the wall clock
+  const audio = new Audio(); audio.preload = 'auto';
+  let hasVo = false, playing = false, t = 0, wall0 = 0, t0 = 0, soundOn = true, loop = true, stopSound = null, dirty = true, idle = 0;
+  const now = () => (hasVo ? audio.currentTime : playing ? t0 + (performance.now() - wall0) / 1000 : t);
+  const startSound = () => { stopScore(); if (soundOn && playing) stopSound = SOUND.live((k) => style.sound(k), t, { voiceover: true }); };
+  function stopScore() { if (stopSound) { stopSound(); stopSound = null; } }
+  function play() {
+    if (t >= DURATION - 0.05) t = 0;
+    playing = true; big.hidden = true; playB.textContent = '❚❚'; playB.setAttribute('aria-label', 'Jeda');
+    if (hasVo) { audio.currentTime = t; audio.muted = !soundOn; audio.play().catch(() => {}); } else { t0 = t; wall0 = performance.now(); }
+    startSound();
+  }
+  function pause() {
+    t = now(); playing = false; playB.textContent = '▶'; playB.setAttribute('aria-label', 'Putar');
+    if (hasVo) audio.pause();
+    stopScore(); dirty = true;
+  }
+  function seekTo(x) {
+    t = Math.max(0, Math.min(DURATION, x)); dirty = true;
+    if (hasVo) audio.currentTime = t; else { t0 = t; wall0 = performance.now(); }
+    stopScore(); if (playing) startSound();
+  }
+
+  // ---- voiceover: the film's own narration if it sits beside this page, or any file the viewer loads or drops
+  function useVoice(src, name) {
+    const wasPlaying = playing; if (playing) pause();
+    audio.src = src; audio.load();
+    audio.onloadedmetadata = () => { hasVo = true; audio.currentTime = t; say(`Narasi dimuat${name ? ': ' + name : ''}. Narasi menjadi jam film.`); if (wasPlaying) play(); };
+    audio.onerror = () => { hasVo = false; if (name) say('File ini tidak bisa diputar.'); };
+  }
+  audio.addEventListener('ended', () => { if (playing) { if (loop) { t = 0; seekTo(0); audio.play().catch(() => {}); } else pause(); } });
+  // fetched whole, so it can be seeked anywhere whatever the server supports
+  fetch('audio/voice.mp3').then((r) => (r.ok ? r.blob() : Promise.reject())).then((b) => useVoice(URL.createObjectURL(b), '')).catch(() => say('Tekan ▶ untuk memutar. Muat narasi untuk suara.', 4000));
+  $('#file').addEventListener('change', (e) => { const f = e.target.files[0]; if (f) useVoice(URL.createObjectURL(f), f.name); });
+  addEventListener('dragover', (e) => { e.preventDefault(); document.body.classList.add('dragging'); });
+  addEventListener('dragleave', (e) => { if (!e.relatedTarget) document.body.classList.remove('dragging'); });
+  addEventListener('drop', (e) => { e.preventDefault(); document.body.classList.remove('dragging'); const f = [...e.dataTransfer.files].find((x) => x.type.startsWith('audio') || /\.(mp3|wav|m4a|ogg|aac|flac)$/i.test(x.name)); if (f) useVoice(URL.createObjectURL(f), f.name); });
+
+  // ---- controls
+  const toggle = () => (playing ? pause() : play());
+  playB.addEventListener('click', toggle); big.addEventListener('click', play);
+  canvas.addEventListener('click', toggle);
+  scrub.addEventListener('input', () => seekTo(+scrub.value));
+  $('#snd').addEventListener('click', (e) => { soundOn = !soundOn; e.currentTarget.setAttribute('aria-pressed', soundOn); audio.muted = !soundOn; if (soundOn) startSound(); else stopScore(); });
+  $('#loop').addEventListener('click', (e) => { loop = !loop; e.currentTarget.setAttribute('aria-pressed', loop); });
+  addEventListener('keydown', (e) => {
+    if (e.target.closest('input[type=file]')) return;
+    if (e.code === 'Space') { e.preventDefault(); toggle(); }
+    else if (e.code === 'ArrowRight') seekTo(now() + 5); else if (e.code === 'ArrowLeft') seekTo(now() - 5);
+  });
+
+  // ---- frame loop: every frame is S.seek(time); live frames use 2-4 samples, a paused frame is refined once
+  let n = 3, last = -1;
+  function frame() {
+    if (playing) {
+      t = now();
+      if (t >= DURATION) { if (loop) seekTo(0), (t = 0); else { t = DURATION; pause(); } }
+    }
+    if (playing || dirty) {
+      const a = performance.now(); S.seek(t, n); const ms = performance.now() - a;
+      if (playing) n = ms > 45 ? Math.max(2, n - 1) : ms < 22 ? Math.min(4, n + 1) : n;
+      dirty = false; idle = performance.now();
+    } else if (idle && performance.now() - idle > 300) { S.seek(t, 12); idle = 0; }
+    if (Math.abs(t - last) > 0.04) { $('#time').textContent = `${tc(t)} / ${tc(DURATION).replace(/,\d$/, '')}`; if (document.activeElement !== scrub) scrub.value = t; last = t; }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  big.hidden = false; say('Siap. Tekan ▶ untuk memutar.', 3000);
+}
+</script>
+</body>
+</html>

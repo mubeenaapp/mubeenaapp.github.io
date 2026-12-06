@@ -771,7 +771,7 @@
         { n: 4, w: 'TEGANGAN', at: [-12.9, 6.0], t: T.tegangan, off: T.v15 - 1.1, height: 1.7, scale: 1.25, face: 58, side: -1 },
         { n: 5, w: 'RANGKAIAN TERTUTUP', at: [-4.6, -2.6], t: T.rangkaian, off: T.arus - 0.4, back: T.hRangkaian, height: 1.5, scale: 2.3 },
         { n: 6, w: 'ARUS LISTRIK', at: [4.6, 3.4], t: T.arus, off: T.filamen - 1.8, back: T.hArus, height: 1.5, scale: 2.0 },
-        { n: 7, w: 'SAKELAR', at: [-4.2, -6.4], t: T.sakelar, off: T.pelan - 1.8, height: 1.6, scale: 1.4, side: -1 },
+        { n: 7, w: 'SAKELAR', at: [-4.6, -6.4], t: T.sakelar, off: T.pelan - 1.8, height: 1.6, scale: 1.4, side: -1 },
       ].map((f) => { f.wins = [[f.t, f.off]].concat(f.back ? [[f.back, 1e9]] : []); const o = flag(f.n, f.w, f); o.group.position.set(f.at[0], height(f.at[0], f.at[1]) - 0.02, f.at[1]); o.group.rotation.y = (f.face || 0) * Math.PI / 180; scene.add(o.group); return Object.assign(o, f); });
       const TAGS = {
         inti: tag('INTI'), proton: tag('PROTON', { chip: '+', chipColor: PAL.proton }), neutron: tag('NEUTRON', { chip: '0', chipColor: '#c9a46a' }),
@@ -826,7 +826,7 @@
         // the bulb and its filament
         [T.filamen - 1.6, [10, 3.7, -2.2], 34, 14, 14.5], [T.filamen + 0.4, [10, 4.8, -2.2], 30, 11, 7.6], [T.suhu, [10, 4.9, -2.2], 22, 9, 6.6], [T.pijar + 0.4, [10, 4.8, -2.2], 17, 10, 7.4], [BEAT.lampu.t1, [9.6, 4.0, -2.4], 10, 15, 10.5],
         // the switch: open, the light dies; closed, light again; low along the wire, the slow walk; out to the whole loop
-        [T.sakelar - 0.6, [-2.2, 1.4, -7.6], 12, 21, 13.5], [T.sakelar + 0.8, [-2.0, 1.4, -7.6], 8, 21, 13.2], [T.buka - 0.1, [4.4, 2.5, -5.6], -12, 23, 20.5], [T.padam, [4.7, 2.5, -5.5], -16, 23, 20.2], [T.tutup + 1.2, [4.8, 2.5, -5.5], -19, 23, 20],
+        [T.sakelar - 0.6, [-2.6, 1.4, -7.6], 12, 21, 13.5], [T.sakelar + 0.8, [-2.4, 1.4, -7.6], 8, 21, 13.2], [T.buka - 0.1, [5.0, 2.5, -5.6], -12, 23, 20.5], [T.padam, [5.2, 2.5, -5.5], -16, 23, 20.2], [T.tutup + 1.2, [5.3, 2.5, -5.5], -19, 23, 20],
         [T.pelan - 1.3, [4.2, 0.85, -9.1], 22, 27, 5.8], [T.pelan + 0.9, [3.7, 0.85, -9.2], 30, 26, 5.6], [T.dorong - 0.15, WIDE, 6, 44, 34.5],
         [T.nyala + 0.6, WIDE, 2, 43, 34], [T.hKabel, [0.6, 1.8, -1.2], -6, 40, 35.5], [T.end, [0.9, 2.4, -1.4], -11, 37, 36],
       ]);
@@ -1015,6 +1015,9 @@
       });
       // flags: pin in, paper round
       FLAG_TIMES().forEach((t, i) => { k.play('pop', t, { gain: 0.8, f: 520 + i * 40, pan: [-0.3, 0.1, 0.3, -0.4, 0, 0.3, 0.1][i] }); k.play('swish', t + 0.12, { gain: 0.45, dur: 0.2 }); k.play('tock', t + 0.3, { gain: 0.4, f: 700 }); });
+      // flags 6 and 5 come back for the summary; a flag folding away is only a soft swish
+      [T.hArus, T.hRangkaian].forEach((t, i) => { k.play('pop', t, { gain: 0.8, f: 760 + i * 40 }); k.play('swish', t + 0.12, { gain: 0.45, dur: 0.2 }); k.play('tock', t + 0.3, { gain: 0.4, f: 700 }); });
+      FLAG_OFFS().forEach((t) => k.play('swish', t, { gain: 0.25, dur: 0.3, minor: true }));
       // the outer electron breaks away
       k.tone(T.lepas, { f: [[0, 900], [0.5, 2400]], dur: 0.55, gain: 0.08, a: 0.05, verb: 0.3 }); k.play('sparkle', T.lepas + 0.4, { gain: 0.5, n: 4 });
       // the battery arrives; 1,5 V is stamped
@@ -1039,4 +1042,6 @@
     },
   });
   function FLAG_TIMES() { return [T.atom, T.konduktor, T.isolator, T.tegangan, T.rangkaian, T.arus, T.sakelar]; }
+  // when the flags fold back into the ground (the same times as in build)
+  function FLAG_OFFS() { return [T.bungkus - 0.3, BEAT.isolator.t1 + 0.5, BEAT.isolator.t1 + 0.7, T.v15 - 1.1, T.arus - 0.4, T.filamen - 1.8, T.pelan - 1.8]; }
 }
