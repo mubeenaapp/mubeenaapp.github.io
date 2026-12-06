@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storyboard: Bagaimana Listrik Bekerja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" } }</script>
+<style>
+/* VOICE: a production sheet for approving a short film: calm, exact, nothing decorative
+   IDEA: a director's storyboard sheet: numbered frames in order, the shot notes written under each
+   PICTURE: the key frames themselves, rendered live with the film's own STAGE kit, large and 16:9
+   COLOUR and TYPE: the film's palette: sand ground, ink text, coral numbers, teal for the electron; Oswald (the film's labels) + Source Sans 3
+   LAYOUT: title, facts and the voiceover player; the frame grid (two columns, one on phones); assumptions; full transcript */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f1e3c3,#121b24);--card:light-dark(#fffaf0,#1b2733);--ink:light-dark(#22303c,#efe6d4);--mute:light-dark(#5d6670,#a7b0b8);
+  --line:light-dark(#e2cfa6,#2c3a47);--coral:#e9684a;--teal:light-dark(#1f8f8a,#62d6d0);--chip:light-dark(#f6ead0,#243341)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.no,.time,.chip b{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:700;letter-spacing:.01em}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:12px}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 18px;font-size:17px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 18px;padding:0;list-style:none;font-size:15px}
+.facts b{font-family:Oswald,sans-serif;font-size:20px;margin-right:4px;color:var(--ink)}
+.vo-box{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.vo-box p{margin:0;font-size:14px;color:var(--mute);grid-column:1/-1}
+.vo-box strong{font-family:Oswald,sans-serif;font-size:17px}
+audio{width:100%;height:44px}
+.status{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:15px;color:var(--mute)}
+.status progress{flex:0 0 160px;height:8px;accent-color:var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:28px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .3s}
+.panel.now{box-shadow:0 0 0 3px var(--teal)}
+.shot{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;background:linear-gradient(160deg,#e9d3a0,#cdb487);cursor:zoom-in}
+.shot img{display:block;width:100%;height:100%;object-fit:cover}
+.shot .wait{position:absolute;inset:0;display:grid;place-items:center;color:#5a4a2c;font-size:15px}
+.shot img[src]+.wait{display:none}
+.no{position:absolute;left:12px;top:10px;min-width:44px;height:44px;padding:0 10px;display:grid;place-items:center;background:#fff6e4;color:var(--coral);font-size:26px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:10px}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.head h2{font-size:24px;margin:0;line-height:1.1}
+.time{font-size:16px;color:var(--mute);font-weight:500;white-space:nowrap}
+.play{margin-left:auto;font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
+.play:hover{border-color:var(--teal)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.vo{margin:0;padding-left:12px;border-left:3px solid var(--teal);font-style:italic}
+.vo span{display:block}
+dl{margin:0;display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:8px 12px;font-size:15px}
+dt{font-weight:700;color:var(--mute)}
+dd{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:6px;background:var(--chip);border:1px solid var(--line);font:600 14px Oswald,sans-serif;letter-spacing:.03em;white-space:nowrap}
+.chip b{color:var(--coral)}
+.chip.flag{background:#fff6e4;color:#22303c;border-color:#e6cf9f}
+.still{font-size:13px;color:var(--mute)}
+h3{font-size:28px;margin:0 0 14px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px 48px}
+ul.as{margin:0;padding-left:20px}ul.as li{margin:0 0 8px}
+.tx{list-style:none;margin:0;padding:0}
+.tx h4{font:700 17px Oswald,sans-serif;margin:16px 0 6px;color:var(--coral)}
+.tx button{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:10px;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-radius:8px;padding:6px 8px;cursor:pointer;min-height:44px}
+.tx button:hover{background:var(--chip)}
+.tx time{font:500 15px Oswald,sans-serif;color:var(--mute);white-space:nowrap}
+dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1600px)}
+dialog::backdrop{background:rgba(10,14,20,.85)}
+dialog img{display:block;width:100%;height:auto;border-radius:8px}
+dialog button{position:absolute;right:10px;top:10px;min-height:44px;padding:0 16px;border-radius:22px;border:0;background:#fff6e4;color:#22303c;font:600 15px "Source Sans 3",sans-serif;cursor:pointer}
+#gl{position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:600px){dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:8px}.vo-box{grid-template-columns:1fr}.status progress{flex-basis:90px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>Bagaimana Listrik Bekerja</h1>
+  <p class="sub">Storyboard animasi 3D low-poly untuk siswa SD. Gambar diam saja: animasi dan efek suara dibuat setelah storyboard ini disetujui.</p>
+  <ul class="facts">
+    <li><b id="f-dur">2:48</b>durasi</li><li><b>10</b>beat</li><li><b id="f-lines">33</b>kalimat narasi</li><li><b>1920×1080</b>30 fps</li>
+  </ul>
+  <div class="vo-box">
+    <strong>Narasi</strong>
+    <audio id="vo" controls preload="metadata" src="audio/voice.mp3"></audio>
+    <p>Draf suara sintetis (Piper TTS, suara Bahasa Indonesia). Setiap gerak dan label membaca waktunya dari tabel kata narasi ini; tombol ▶ Dengar di tiap panel memutar beat itu.</p>
+  </div>
+  <div class="status" role="status"><progress id="prog" max="10" value="0"></progress><span id="msg">Memuat three.js dan kit STAGE…</span></div>
+</div></header>
+
+<main class="band" style="padding-top:12px"><div class="wrap grid" id="grid"></div></main>
+
+<section class="band"><div class="wrap cols">
+  <div>
+    <h3>Fakta dan angka yang saya tetapkan</h3>
+    <ul class="as" id="as">
+      <li>Atom yang dipakai: tembaga isotop Cu-63, yaitu 29 proton, 34 neutron, 29 elektron dalam kulit 2, 8, 18, 1. Elektron di kulit terluar (1 buah) yang menjadi elektron bebas, satu per atom.</li>
+      <li>Kabel: inti tembaga dengan selubung plastik merah, digambar terpotong (separuh atas dibuang) agar isinya terlihat. Atom dan elektron diperbesar jauh dan jumlahnya disederhanakan.</li>
+      <li>Baterai: satu sel 1,5 V (proporsi mirip baterai D), berbaring dengan kutub negatif di depan.</li>
+      <li>Arah yang digambar adalah aliran elektron, dari kutub negatif lewat lampu ke kutub positif, sesuai narasi (bukan "arus konvensional" dari + ke −).</li>
+      <li>Lampu: lampu pijar dengan filamen wolfram. Suhu kerjanya sekitar 2.500 °C; label menulis "> 2.000 °C" sesuai narasi.</li>
+      <li>Kecepatan elektron: di kabel sungguhan hanya sekitar sepersepuluh milimeter per detik. Di video digerakkan lebih cepat agar terlihat, tetapi tetap merayap. Lampu menyala begitu rangkaian tertutup, tidak menunggu elektron dari baterai sampai.</li>
+      <li>Sakelar: sakelar pisau, agar terbuka dan tertutupnya jelas. Sakelar sudah ada (tertutup) sejak kabel dipasang, dan baru disebut di beat 8.</li>
+      <li>Cahaya: matahari sore turun selama rangkaian dipasang, sehingga lampu menjadi cahaya utama.</li>
+      <li>Bahasa: narasi dan semua label dalam Bahasa Indonesia; angka memakai koma desimal ("1,5 V").</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Catatan produksi</h3>
+    <ul class="as">
+      <li>Visual jatuh tepat pada katanya: boleh mendahului 0,1 detik, tidak pernah terlambat.</li>
+      <li>Suara: mode voiceover. Musik latar dan suara ruang dimatikan; efek kecil (ditandai minor) diredam, hentakan besar tetap penuh.</li>
+      <li>Narasi bisa diganti rekaman suara asli: cukup tempel waktu per kata yang baru, semua gerak ikut bergeser.</li>
+      <li>Render MP4: mesin saya tidak punya GPU, jadi rendernya lambat; jumlah sampel per frame mungkin saya turunkan untuk MP4.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h3>Transkrip lengkap</h3>
+  <p class="sub" style="margin-bottom:4px">Klik satu baris untuk memutar narasi dari situ.</p>
+  <ol class="tx" id="tx"></ol>
+</div></section>
+
+<footer class="band"><div class="wrap">Panel dirender langsung di browser Anda dengan three.js 0.187.0 dan kit STAGE, 16 sampel per panel.</div></footer>
+
+<dialog id="big"><img alt=""><button type="button">Tutup</button></dialog>
+<canvas id="gl" width="1920" height="1080"></canvas>
+
+<script type="module">
+{
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const tc = (t) => { const m = Math.floor(t / 60), s = t - m * 60; return `${m}:${s.toFixed(1).padStart(4, '0').replace('.', ',')}`; };
+  const msg = (s) => { $('#msg').textContent = s; };
+  const load = (src) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error(src)); document.head.appendChild(s); });
+
+  // what each panel shows; times come from the film's own schedule T
+  const PANELS = (T) => [
+    { id: 'atom', name: 'Atom', still: 7.5, screen: [[1, 'ATOM']],
+      motion: `Meja pasir low-poly di antara bukit, pohon dan batu ("semua benda di sekitar kita"). ${tc(T.muncul)} sebuah inti tumbuh dari sebutir titik, lalu empat kulit elektron terbentang satu per satu (2, 8, 18, 1). ${tc(T.atom)} bendera 1 ATOM tertancap.`,
+      camera: 'Mulai lebar dan agak tinggi, crane maju ke atom, geser sedikit ke kiri agar bendera masuk.',
+      sound: 'Kilau kecil dan empat nada naik saat atom tumbuh (minor). Bendera: pop, desir kertas, tok.' },
+    { id: 'isi', name: 'Isi atom', still: 27.5, screen: ['INTI', ['PROTON', '+'], ['NEUTRON', '0'], ['ELEKTRON', '−'], 'TARIK-MENARIK'],
+      motion: `${tc(T.inti)} label INTI. ${tc(T.proton)} PROTON, tanda + muncul pada "positif". ${tc(T.neutron)} NEUTRON, tanda 0 pada "tidak bermuatan". ${tc(T.elektron)} ELEKTRON, tanda − pada "negatif". ${tc(T.plus)} proton berpendar, ${tc(T.minus)} elektron menyala, lalu titik-titik cahaya mengalir dari elektron ke inti; ${tc(T.tarik)} label TARIK-MENARIK.`,
+      camera: 'Dekat pada atom, melayang dan berputar sangat pelan.',
+      sound: 'Pop dan blip tiap label, klik saat tanda muatan muncul, riser lembut untuk tarik-menarik (minor).' },
+    { id: 'konduktor', name: 'Konduktor', still: 46.4, screen: ['TEMBAGA', [2, 'KONDUKTOR']],
+      motion: `${tc(T.kabel)} batang tembaga (potongan kabel yang bagian atasnya dibuang) terbentang segi demi segi di bawah atom dan terisi atom tembaga; ${tc(T.tembaga)} label TEMBAGA. ${tc(T.luar)} elektron terluar berkedip, ${tc(T.lemah)} kulitnya bergoyang. ${tc(T.lepas)} elektron itu lepas dan terbang turun ke batang; tiap atom tembaga melepas satu elektron. ${tc(T.pindah)} elektron bebas melompat acak antar-atom; atom besar mengecil masuk ke tempatnya di batang. ${tc(T.konduktor)} bendera 2 KONDUKTOR.`,
+      camera: 'Turun dari atom ke batang, mendekat saat elektron lepas, lalu mundur agar bendera 2 masuk.',
+      sound: 'Kertas dan rentetan tik saat batang terbentang; pop TEMBAGA; nada naik dan kilau saat elektron lepas; tik halus untuk lompatan (minor).' },
+    { id: 'isolator', name: 'Isolator', still: 53.0, screen: ['PLASTIK', [3, 'ISOLATOR']],
+      motion: `${tc(T.bungkus)} plastik merah membungkus tembaga dari bawah ke atas; ${tc(T.plastik)} label PLASTIK. Dekat pada potongan plastik: atom plastik (putih) memegang elektronnya, yang hanya berputar di tempat, sementara elektron tembaga terus melompat. ${tc(T.isolator)} bendera 3 ISOLATOR; kabel utuh berselubung untuk "aman disentuh".`,
+      camera: 'Rendah dari depan-kanan, mendekat ke potongan plastik, lalu mundur untuk bendera 3.',
+      sound: 'Suara selotip saat membungkus, pop PLASTIK, tok pada "mengalir".' },
+    { id: 'tegangan', name: 'Tegangan', still: 83.3, screen: [['KUTUB NEGATIF', '−'], [4, 'TEGANGAN'], '1,5 V (cetakan)'],
+      motion: `Elektron bebas melompat ke segala arah ("acak", ${tc(T.acak)}). ${tc(T.baterai)} baterai 1,5 V muncul memantul. ${tc(T.kumpul)} elektron berkumpul satu per satu di kutub negatif; ${tc(T.kutubNeg)} label KUTUB NEGATIF. ${tc(T.tegangan)} bendera 4 TEGANGAN (dilipat lagi sebelum kamera ke sisi baterai). ${tc(T.v15)} "1,5 V" dicap di badan baterai.`,
+      camera: 'Rendah menyusuri tembaga, naik dan mundur ke baterai, ke ujung kutub negatif, lalu memutar ke sisi baterai untuk cetakan 1,5 V.',
+      sound: 'Dentum dan pop saat baterai mendarat; blip naik saat elektron berkumpul; cap pada 1,5 V.' },
+    { id: 'arus', name: 'Arus listrik', still: 101.0, screen: [['KUTUB POSITIF', '+'], [5, 'RANGKAIAN TERTUTUP'], [6, 'ARUS LISTRIK']],
+      motion: `${tc(T.c1a)} kabel terbentang dari kutub negatif, menyambung ke batang tembaga tadi, ${tc(T.lampu)} sampai ke lampu (lampu muncul); ${tc(T.lalu)} dari lampu kembali lewat sakelar ke kutub positif. ${tc(T.positif)} kabel menyentuh kutub positif: rangkaian tertutup, lampu menyala, semua elektron mulai bergeser pelan dari − ke +. ${tc(T.rangkaian)} bendera 5 RANGKAIAN TERTUTUP. ${tc(T.cometNeg)}–${tc(T.cometPos)} seberkas cahaya menyusuri rute kutub negatif, lampu, kutub positif, mengikuti kata-katanya. ${tc(T.arus)} bendera 6 ARUS LISTRIK.`,
+      camera: 'Crane naik ke tampak atas seluruh rangkaian, berputar pelan; turun ke kabel depan untuk bendera 6.',
+      sound: 'Whoosh dan tik saat kabel terbentang; pop lampu; klik, nada sukses dan kilau saat rangkaian tertutup; whoosh mengikuti cahaya; dengung rendah selama arus mengalir (minor).' },
+    { id: 'lampu', name: 'Lampu', still: 123.5, screen: ['FILAMEN', '> 2.000 °C'],
+      motion: `Masuk ke bola lampu: kawat spiral di antara dua kawat penyangga; elektron berbaris melewatinya. ${tc(T.filamen)} label FILAMEN. ${tc(T.panas)} filamen makin terang; ${tc(T.suhu)} label > 2.000 °C. ${tc(T.pijar)} filamen berpijar, cahaya membesar.`,
+      camera: 'Dari lampu utuh mendekat ke filamen, berputar pelan ke depan.',
+      sound: 'Pop tiap label; riser dan kilau saat berpijar.' },
+    { id: 'buka', name: 'Sakelar dibuka', still: 133.5, screen: [[7, 'SAKELAR'], 'TERBUKA'],
+      motion: `Sakelar pisau: alas kayu, dua tiang logam, bilah bergagang merah. ${tc(T.sakelar)} bendera 7 SAKELAR. ${tc(T.buka)} bilah terangkat: rangkaian terputus, label TERBUKA, lampu padam saat itu juga dan elektron berhenti bergeser (hanya bergetar di tempat).`,
+      camera: 'Dekat sakelar dengan bendera 7, lalu mundur menjadi dua objek: sakelar di kiri, lampu di kanan.',
+      sound: 'Cap dan klik saat dibuka; nada turun saat lampu mati; dengung berhenti.' },
+    { id: 'tutup', name: 'Sakelar ditutup', still: 141.2, screen: ['TERTUTUP'],
+      motion: `${tc(T.tutup)} bilah turun: label TERTUTUP, lampu langsung menyala. ${tc(T.pelan)} dekat pada kabel: elektron hanya merayap. ${tc(T.dorong)} semua elektron di sepanjang kabel berkedip bersamaan ("terdorong pada saat yang sama"); ${tc(T.nyala)} lampu menyala lebih terang.`,
+      camera: 'Dua objek, lalu rendah menyusuri kabel dekat sakelar, lalu crane naik ke tampak penuh tepat sebelum "terdorong".',
+      sound: 'Cap, klik dan denting saat ditutup; dengung kembali (minor); riser dan kilau pada "terdorong"; denting pada "langsung".' },
+    { id: 'hasil', name: 'Kesimpulan', still: 166.8, screen: [[6, 'ARUS LISTRIK'], [5, 'RANGKAIAN TERTUTUP'], 'BATERAI', 'KABEL', 'LAMPU'],
+      motion: `Tampak penuh rangkaian di cahaya sore. ${tc(T.hArus)} bendera 6 dan ${tc(T.hRangkaian)} bendera 5 muncul lagi. ${tc(T.hBaterai)} baterai berdenyut, label BATERAI; ${tc(T.hKabel)} kilau menyusuri seluruh kabel, label KABEL; ${tc(T.hLampu)} lampu membesar, label LAMPU. Tahan sampai ${tc(T.end)}.`,
+      camera: 'Orbit sangat lambat ke kiri sambil sedikit naik; tahan.',
+      sound: 'Pop bendera; tok di baterai, whoosh di kabel, nada sukses di lampu, kilau pada "cahaya".' },
+  ];
+
+  const chip = (c) => Array.isArray(c) ? (typeof c[0] === 'number' ? `<span class="chip flag"><b>${c[0]}</b>${esc(c[1])}</span>` : `<span class="chip">${esc(c[0])} <b>${esc(c[1])}</b></span>`) : `<span class="chip">${esc(c)}</span>`;
+  const audio = $('#vo');
+  const playAt = (t) => { audio.currentTime = Math.max(0, t); audio.play().catch(() => {}); };
+
+  async function main() {
+    window.THREE = await import('three');
+    await load('lib/stage.js'); await load('style.js');
+    const style = window.STYLES[window.STYLES.length - 1], T = style.T, BEATS = style.BEATS;
+    const panels = PANELS(T).map((p, i) => Object.assign(p, { beat: BEATS[i] }));
+    $('#f-dur').textContent = tc(T.end).replace(/,\d$/, '');
+    $('#f-lines').textContent = BEATS.reduce((n, b) => n + b.lines.length, 0);
+    $('#grid').innerHTML = panels.map((p, i) => `
+      <article class="panel" id="beat-${i + 1}">
+        <button class="shot" type="button" data-i="${i}" aria-label="Perbesar panel ${i + 1}"><img alt="Panel ${i + 1}: ${esc(p.name)}"><span class="wait">menunggu render…</span><span class="no">${i + 1}</span></button>
+        <div class="body">
+          <div class="head"><h2>${esc(p.name)}</h2><span class="time">${tc(p.beat.t0)} – ${tc(p.beat.t1)}</span><button class="play" type="button" data-t="${p.beat.t0 - 0.3}">▶ Dengar</button></div>
+          <p class="vo">${p.beat.lines.map((l) => `<span>${esc(l.text)}</span>`).join('')}</p>
+          <dl>
+            <dt>Teks di layar</dt><dd class="chips">${p.screen.map(chip).join('')}</dd>
+            <dt>Gerak</dt><dd>${esc(p.motion)}</dd>
+            <dt>Kamera</dt><dd>${esc(p.camera)}</dd>
+            <dt>Suara</dt><dd>${esc(p.sound)}</dd>
+          </dl>
+          <span class="still">Gambar diam pada ${tc(p.still)}</span>
+        </div>
+      </article>`).join('');
+    $('#tx').innerHTML = BEATS.map((b, i) => `<li><h4>${i + 1}. ${esc(panels[i].name)}</h4>${b.lines.map((l) => `<button type="button" data-t="${l.t0 - 0.2}"><time>${tc(l.t0)}</time><span>${esc(l.text)}</span></button>`).join('')}</li>`).join('');
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-t]'); if (b) playAt(+b.dataset.t);
+      const s = e.target.closest('.shot'); if (s && s.querySelector('img').src) { const d = $('#big'); d.querySelector('img').src = s.querySelector('img').src; d.querySelector('img').alt = s.querySelector('img').alt; d.showModal(); }
+    });
+    $('#big button').addEventListener('click', () => $('#big').close());
+    $('#big').addEventListener('click', (e) => { if (e.target.id === 'big') $('#big').close(); });
+    const cards = [...document.querySelectorAll('.panel')];
+    audio.addEventListener('timeupdate', () => { const t = audio.currentTime; let k = -1; BEATS.forEach((b, i) => { if (t >= b.t0 - 0.4) k = i; }); cards.forEach((c, i) => c.classList.toggle('now', i === k && !audio.paused)); });
+    audio.addEventListener('pause', () => cards.forEach((c) => c.classList.remove('now')));
+
+    // render the key frames one after another on one canvas
+    msg('Menyiapkan adegan…');
+    const cv = $('#gl');
+    const S = await K.run(cv, style, { samples: 16 });
+    window.seek = (t) => S.seek(t); window.DURATION = S.duration;
+    const imgs = [...document.querySelectorAll('.shot img')];
+    for (let i = 0; i < panels.length; i++) {
+      msg(`Merender panel ${i + 1} dari ${panels.length}…`);
+      await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
+      S.seek(panels[i].still, 16);
+      const blob = await new Promise((r) => cv.toBlob(r, 'image/jpeg', 0.9));
+      imgs[i].src = URL.createObjectURL(blob);
+      $('#prog').value = i + 1;
+    }
+    msg('Semua panel selesai dirender. Klik gambar untuk memperbesar.');
+    window.storyboardDone = true;
+  }
+  main().catch((e) => { msg('Gagal merender: ' + (e && e.message ? e.message : e) + '. Browser ini mungkin tidak mendukung WebGL2.'); console.error(e); });
+}
+</script>
+</body>
+</html>

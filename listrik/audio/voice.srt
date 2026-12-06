@@ -1,0 +1,132 @@
+1
+00:00:00,510 --> 00:00:05,920
+Semua benda di sekitar kita tersusun dari butiran yang sangat kecil, bernama atom.
+
+2
+00:00:06,490 --> 00:00:10,310
+Atom begitu kecil, sehingga tidak bisa dilihat dengan mata.
+
+3
+00:00:11,360 --> 00:00:13,067
+Di tengah atom ada inti.
+
+4
+00:00:13,637 --> 00:00:19,035
+Inti atom berisi proton, yang bermuatan positif, dan neutron, yang tidak bermuatan.
+
+5
+00:00:19,605 --> 00:00:23,367
+Di sekeliling inti, bergerak elektron, yang bermuatan negatif.
+
+6
+00:00:23,937 --> 00:00:29,951
+Muatan positif dan negatif saling tarik-menarik, sehingga elektron tetap berada di dekat inti.
+
+7
+00:00:31,001 --> 00:00:33,683
+Kabel listrik terbuat dari logam tembaga.
+
+8
+00:00:34,253 --> 00:00:37,817
+Pada atom tembaga, elektron yang paling luar terikat lemah.
+
+9
+00:00:38,387 --> 00:00:43,670
+Elektron ini bisa lepas, lalu berpindah bebas dari satu atom ke atom lain.
+
+10
+00:00:44,240 --> 00:00:46,689
+Bahan seperti ini disebut konduktor.
+
+11
+00:00:47,739 --> 00:00:49,585
+Tembaga itu dibungkus plastik.
+
+12
+00:00:50,135 --> 00:00:55,545
+Di dalam plastik, elektron terikat kuat pada atomnya, sehingga tidak bisa mengalir.
+
+13
+00:00:56,115 --> 00:00:58,658
+Bahan seperti ini disebut isolator.
+
+14
+00:00:59,228 --> 00:01:02,270
+Isolator membuat kabel aman untuk disentuh.
+
+15
+00:01:03,520 --> 00:01:08,756
+Tanpa dorongan, elektron bebas di dalam tembaga hanya bergerak acak, ke segala arah.
+
+16
+00:01:09,326 --> 00:01:15,212
+Supaya mengalir ke satu arah, elektron perlu didorong, dan dorongan itu datang dari baterai.
+
+17
+00:01:15,782 --> 00:01:20,205
+Reaksi kimia di dalam baterai mengumpulkan elektron di kutub negatif.
+
+18
+00:01:20,775 --> 00:01:24,723
+Kekuatan dorongannya disebut tegangan, dan diukur dalam volt.
+
+19
+00:01:25,293 --> 00:01:28,207
+Baterai ini tegangannya satu koma lima volt.
+
+20
+00:01:29,457 --> 00:01:36,760
+Sekarang, kita sambungkan kabel dari kutub negatif baterai ke lampu, lalu dari lampu kembali ke kutub positif.
+
+21
+00:01:37,330 --> 00:01:41,463
+Jalur yang tersambung tanpa putus ini disebut rangkaian tertutup.
+
+22
+00:01:42,033 --> 00:01:47,153
+Elektron mengalir dari kutub negatif, melewati lampu, menuju kutub positif.
+
+23
+00:01:47,723 --> 00:01:50,799
+Aliran elektron inilah yang disebut arus listrik.
+
+24
+00:01:51,949 --> 00:01:55,850
+Di dalam lampu ada kawat yang sangat tipis, bernama filamen.
+
+25
+00:01:56,420 --> 00:02:05,476
+Saat arus listrik melewatinya, filamen menjadi sangat panas, lebih dari dua ribu derajat Celsius, sampai berpijar dan memancarkan cahaya.
+
+26
+00:02:06,626 --> 00:02:10,423
+Untuk memutus dan menyambung rangkaian, kita memakai sakelar.
+
+27
+00:02:10,993 --> 00:02:13,976
+Saat sakelar dibuka, rangkaian terputus.
+
+28
+00:02:14,546 --> 00:02:17,716
+Elektron berhenti mengalir, dan lampu pun padam.
+
+29
+00:02:18,966 --> 00:02:22,344
+Saat sakelar ditutup lagi, rangkaian kembali tertutup.
+
+30
+00:02:22,914 --> 00:02:26,339
+Elektron di dalam kabel sebenarnya bergerak sangat pelan.
+
+31
+00:02:26,909 --> 00:02:33,515
+Tetapi semua elektron di sepanjang kabel terdorong pada saat yang sama, sehingga lampu langsung menyala.
+
+32
+00:02:34,665 --> 00:02:39,332
+Jadi, arus listrik adalah aliran elektron di dalam rangkaian tertutup.
+
+33
+00:02:39,882 --> 00:02:47,359
+Baterai memberi dorongan, kabel menjadi jalannya, dan lampu mengubah energi listrik menjadi panas dan cahaya.
+

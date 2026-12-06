@@ -1,0 +1,60 @@
+{
+  "title": "Bagaimana Listrik Bekerja",
+  "voice": "Piper TTS, id_ID news_tts (medium)",
+  "say": { "Celsius": "selsius" },
+  "beats": [
+    { "id": "atom", "pause": 0.9, "lines": [
+      "Semua benda di sekitar kita tersusun dari butiran yang sangat kecil, bernama atom.",
+      "Atom begitu kecil, sehingga tidak bisa dilihat dengan mata."
+    ]},
+    { "id": "isi", "pause": 0.9, "lines": [
+      "Di tengah atom ada inti.",
+      "Inti atom berisi proton, yang bermuatan positif, dan neutron, yang tidak bermuatan.",
+      "Di sekeliling inti, bergerak elektron, yang bermuatan negatif.",
+      "Muatan positif dan negatif saling tarik-menarik, sehingga elektron tetap berada di dekat inti."
+    ]},
+    { "id": "konduktor", "pause": 0.9, "lines": [
+      "Kabel listrik terbuat dari logam tembaga.",
+      "Pada atom tembaga, elektron yang paling luar terikat lemah.",
+      "Elektron ini bisa lepas, lalu berpindah bebas dari satu atom ke atom lain.",
+      "Bahan seperti ini disebut konduktor."
+    ]},
+    { "id": "isolator", "pause": 1.1, "lines": [
+      "Tembaga itu dibungkus plastik.",
+      "Di dalam plastik, elektron terikat kuat pada atomnya, sehingga tidak bisa mengalir.",
+      "Bahan seperti ini disebut isolator.",
+      "Isolator membuat kabel aman untuk disentuh."
+    ]},
+    { "id": "tegangan", "pause": 1.1, "lines": [
+      "Tanpa dorongan, elektron bebas di dalam tembaga hanya bergerak acak, ke segala arah.",
+      "Supaya mengalir ke satu arah, elektron perlu didorong, dan dorongan itu datang dari baterai.",
+      "Reaksi kimia di dalam baterai mengumpulkan elektron di kutub negatif.",
+      "Kekuatan dorongannya disebut tegangan, dan diukur dalam volt.",
+      "Baterai ini tegangannya satu koma lima volt."
+    ]},
+    { "id": "arus", "pause": 1.0, "lines": [
+      "Sekarang, kita sambungkan kabel dari kutub negatif baterai ke lampu, lalu dari lampu kembali ke kutub positif.",
+      "Jalur yang tersambung tanpa putus ini disebut rangkaian tertutup.",
+      "Elektron mengalir dari kutub negatif, melewati lampu, menuju kutub positif.",
+      "Aliran elektron inilah yang disebut arus listrik."
+    ]},
+    { "id": "lampu", "pause": 1.0, "lines": [
+      "Di dalam lampu ada kawat yang sangat tipis, bernama filamen.",
+      "Saat arus listrik melewatinya, filamen menjadi sangat panas, lebih dari dua ribu derajat Celsius, sampai berpijar dan memancarkan cahaya."
+    ]},
+    { "id": "buka", "pause": 1.1, "lines": [
+      "Untuk memutus dan menyambung rangkaian, kita memakai sakelar.",
+      "Saat sakelar dibuka, rangkaian terputus.",
+      "Elektron berhenti mengalir, dan lampu pun padam."
+    ]},
+    { "id": "tutup", "pause": 1.0, "lines": [
+      "Saat sakelar ditutup lagi, rangkaian kembali tertutup.",
+      "Elektron di dalam kabel sebenarnya bergerak sangat pelan.",
+      "Tetapi semua elektron di sepanjang kabel terdorong pada saat yang sama, sehingga lampu langsung menyala."
+    ]},
+    { "id": "hasil", "pause": 0, "lines": [
+      "Jadi, arus listrik adalah aliran elektron di dalam rangkaian tertutup.",
+      "Baterai memberi dorongan, kabel menjadi jalannya, dan lampu mengubah energi listrik menjadi panas dan cahaya."
+    ]}
+  ]
+}

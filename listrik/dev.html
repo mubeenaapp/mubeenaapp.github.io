@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>dev</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#111}canvas{display:block;width:960px;height:540px}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}</script>
+</head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+import * as THREE from 'three';
+window.THREE = THREE;
+const load = (src) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+await load('lib/stage.js'); await load('lib/sound.js'); await load('style.js');
+const style = window.STYLES[window.STYLES.length - 1];
+const samples = +(new URLSearchParams(location.search).get('s') || 2);
+const t0 = performance.now();
+const S = await K.run(document.getElementById('c'), style, { samples });
+window.S = S; window.style = style;
+window.seek = (t, n) => S.seek(t, n);
+window.DURATION = S.duration;
+window.buildMs = performance.now() - t0;
+window.ready = true;
+</script></body></html>
